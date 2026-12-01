@@ -14,7 +14,7 @@ if [[ -f $env_file ]]; then
     source $env_file
 fi
 
-curl "https://adventofcode.com/2026q/day/$num/input" \
+curl "https://adventofcode.com/2026/day/$num/input" \
     -H 'User-Agent: github.com/aceiii/advent-of-code-2026' \
     -H "Cookie: session=$AOC_SESSION" \
     --silent \

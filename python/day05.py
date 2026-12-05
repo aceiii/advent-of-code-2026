@@ -67,14 +67,23 @@ def part1(lines):
     for r in range(1, 4):
         for ops_names in product(buttons, repeat= r):
             names, ops = zip(*ops_names)
-            print(''.join(names))
             nums.add(press_buttons(ops))
-    print(list(sorted(nums)))
     return sum(nums)
 
 
 def part2(lines):
-    pass
+    buttons = parse_buttons(lines[0])
+    nums = set()
+    queue = [0]
+    while queue:
+        n = queue.pop()
+        nums.add(n)
+
+        for name, op in buttons:
+            nn = op(n)
+            if nn < 10000 and nn not in nums:
+                queue.append(nn)
+    return sum(nums)
 
 
 def main():

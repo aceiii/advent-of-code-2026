@@ -72,13 +72,8 @@ def shortest_distance(robot, shelter, dims, tiles, edges):
 
 
 def solve_fewest_instructions(dims, tiles, edges, robots, shelters):
-    paths_matrix = [[shortest_distance(r, s, dims, tiles, edges) for s in shelters] for r in robots]
-    distances = []
-    for perm in permutations(range(len(shelters)), len(robots)):
-        dist = [paths_matrix[r][p] for r, p in enumerate(perm)]
-        if all(dist):
-            return sum(dist)
-    return min(distances)
+    return sum(shortest_distance(robots[i], shelters[i], dims, tiles, edges) for i in range(len(robots)))
+
 
 def part1(lines):
     maps = parse(lines)

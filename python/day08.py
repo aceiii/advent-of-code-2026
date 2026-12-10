@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import sys
+from math import sqrt
 
 
 def parse(lines):
@@ -25,19 +26,30 @@ def part1(lines):
 
     i = 0
     n = 1
-    print(''.join(s))
     while len(s) < target_len:
         for j in range(n-1, -1, -1):
             s.append(s[(i + j)])
-        print(''.join(s))
         i += 1
         n += 1
-    print(''.join(s))
     return ''.join(s[start-1:start+length-1])
 
 
+def solve(seed, idx):
+    N = len(seed)
+    if idx < N:
+        return seed[idx]
+    t = idx - N
+    g = int((-1 + sqrt(1 + 8 * t)) // 2)
+    start = int((g + 1) * (g / 2))
+    end = start + g + 1
+    offset = end - t - 1
+    return solve(seed, g + offset)
+
+
 def part2(lines):
-    pass
+    seed, start, length = parse(lines)
+    target = 100000000000000 + start - 1
+    return ''.join(solve(seed, i) for i in range(target, target + length))
 
 
 def main():
